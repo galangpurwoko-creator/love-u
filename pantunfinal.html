@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Akw Sayang Tiang</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="background">
+            <!-- 30 Love -->
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+        </div>
+
+        <section class="zoom-in">
+               <div class="intro-anim">
+                    <div class="cimolpantunfinal">
+                        <img src="sedih.png" alt="imgpantun">
+                    </div>
+
+                    <h2 class="menu-text">
+                        I I really wish we had more time to
+                        spend together, just talking, sharing stories, and laughing.
+                    </h2>
+                </div>
+
+            <div class="opsi">
+                <button class="btnopsi"
+                    onmouseover="ubahText('Home')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='opsi.html'">
+                    🏠
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Pantun')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='pantun.html'">
+                    ✨
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Musik')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='musik.html'">
+                    🎵
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Galeri Tiang dan Gabes')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='surat.html'">
+                    🎬
+                </button>
+
+            </div>
+
+    </section>
+
+    <div class="heart-container"></div>
+
+    <script>
+        function ubahText(teks) {
+            document.getElementById("menuText").innerText = teks;
+        }
+
+        function resetText() {
+            document.getElementById("menuText").innerText = "Buka Menu di Bawah Yaw";
+        }
+    </script>
+
+    <script>
+    window.onload = function () {
+        const container = document.querySelector(".heart-container");
+
+        function createHeart(side) {
+            const heart = document.createElement("div");
+            heart.classList.add("explode-heart");
+            heart.innerHTML = "💗⭐🌟";
+
+            heart.style.fontSize = (Math.random() * 30 + 20) + "px";
+
+            // Posisi awal kiri bawah / kanan bawah
+            heart.style.left = side === "left" ? "0px" : "100%";
+            heart.style.bottom = "0px";
+
+            // Arah random ke tengah
+            const randomX = (Math.random() * 400 - 200) + "px";
+            const randomY = (-Math.random() * 400 - 200) + "px";
+            const randomRotate = (Math.random() * 720 - 360) + "deg";
+
+            heart.style.setProperty("--x", randomX);
+            heart.style.setProperty("--y", randomY);
+            heart.style.setProperty("--rotate", randomRotate);
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+
+        // Buat banyak hati
+        for (let i = 0; i < 25; i++) {
+            setTimeout(() => createHeart("left"), i * 80);
+            setTimeout(() => createHeart("right"), i * 80);
+        }
+    };
+    </script>
+
+    </body>
+</html>

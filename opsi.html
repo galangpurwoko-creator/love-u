@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Akw Sayang Tiang</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="background">
+            <!-- 30 Love -->
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+        </div>
+
+        <section class="zoom-out">
+                <div class="zoom-wrapper">
+                    <div class="cimolnav">
+                        <img src="navbarcimol.gif" alt="imgnav">
+                    </div>
+
+                    <h2 id="menuText" class="menu-text">
+                        Buka Menu di Bawah Yaw
+                    </h2>
+                </div>
+
+            <div class="opsi">
+                <button class="btnopsi"
+                    onmouseover="ubahText('Home')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='opsi.html'">
+                    🏠
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('01 April 2026 | 23:59 PM')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='pantun.html'">
+                    ✨
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Musik')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='musik.html'">
+                    🎵
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Galeri Tiang dan Gabes')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='surat.html'">
+                    🎬
+                </button>
+            </div>
+    </section>
+
+    <script>
+        function ubahText(teks) {
+            document.getElementById("menuText").innerText = teks;
+        }
+
+        function resetText() {
+            document.getElementById("menuText").innerText = "Buka Menu di Bawah Yaw";
+        }
+    </script>
+
+    </body>
+</html>

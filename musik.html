@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Akw Sayang Tiang</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="background">
+            <!-- 30 Love -->
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+            <div class="love pink"></div>
+            <div class="love blue"></div>
+        </div>
+
+        <section>
+            <div class="intro-anim">
+                <div class="music-player">
+
+                    <div class="album-cover">
+                        <img id="cover" src="gembira.gif" alt="album">
+                    </div>
+
+                    <h3 id="song-title">Judul Lagu 1</h3>
+
+                    <audio id="audio"></audio>
+                    
+                                        <div class="progress-container">
+                        <span id="current-time">0:00</span>
+                        <input type="range" id="progress" value="0" min="0" max="100">
+                        <span id="duration">0:00</span>
+                    </div>
+
+                    <div class="controls">
+                        <button onclick="prevSong()">⏮</button>
+                        <button onclick="togglePlay()" id="playBtn">▶</button>
+                        <button onclick="nextSong()">⏭</button>
+
+                        <!-- tombol playlist -->
+                        <div class="playlist-menu">
+                            <button onclick="togglePlaylist()">📃</button>
+                            <ul id="playlistDropdown"></ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="opsi">
+                <button class="btnopsi"
+                    onmouseover="ubahText('Home')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='opsi.html'">
+                    🏠
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Pantun')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='pantun.html'">
+                    ✨
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Musik')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='musik.html'">
+                    🎵
+                </button>
+
+                <button class="btnopsi"
+                    onmouseover="ubahText('Galeri Tiang dan Gabes')"
+                    onmouseout="resetText()"
+                    onclick="window.location.href='surat.html'">
+                    🎬
+                </button>
+
+            </div>
+
+        </section>
+
+        <script>
+            const songs = [
+                { title: "Tentang Sampeyan", src: "AY.mp3", cover: "cinnamoroll.gif" },
+                { title: "Bener Sampeyan", src: "FY.mp3", cover: "anjay.gif" },
+                { title: "Awkwwkw", src: "WFiO.mp3", cover: "gembira.gif" }
+            ];
+
+            let songIndex = 0;
+
+            // ambil elemen
+            const audio = document.getElementById("audio");
+            const cover = document.getElementById("cover");
+            const title = document.getElementById("song-title");
+            const playBtn = document.getElementById("playBtn");
+
+            const progress = document.getElementById("progress");
+            const currentTimeEl = document.getElementById("current-time");
+            const durationEl = document.getElementById("duration");
+
+            // ================= LOAD LAGU =================
+            function loadSong(index) {
+                audio.src = songs[index].src;
+                cover.src = songs[index].cover;
+                title.innerText = songs[index].title;
+            }
+
+            // ================= PLAY / PAUSE =================
+            function togglePlay() {
+                if (audio.paused) {
+                    audio.play();
+                    playBtn.innerText = "⏸";
+                } else {
+                    audio.pause();
+                    playBtn.innerText = "▶";
+                }
+            }
+
+            // ================= NEXT / PREV =================
+            function nextSong() {
+                songIndex = (songIndex + 1) % songs.length;
+                loadSong(songIndex);
+                audio.play();
+                playBtn.innerText = "⏸";
+                renderPlaylist();
+            }
+
+            function prevSong() {
+                songIndex = (songIndex - 1 + songs.length) % songs.length;
+                loadSong(songIndex);
+                audio.play();
+                playBtn.innerText = "⏸";
+                renderPlaylist();
+            }
+
+            // ================= FORMAT WAKTU =================
+            function formatTime(time) {
+                const min = Math.floor(time / 60);
+                const sec = Math.floor(time % 60);
+                return `${min}:${sec < 10 ? "0" + sec : sec}`;
+            }
+
+            // ================= PROGRESS BAR =================
+            audio.addEventListener("timeupdate", () => {
+                if (audio.duration) {
+                    progress.value = (audio.currentTime / audio.duration) * 100;
+                    currentTimeEl.innerText = formatTime(audio.currentTime);
+                    durationEl.innerText = formatTime(audio.duration);
+                }
+            });
+
+            // geser progress
+            progress.addEventListener("input", () => {
+                audio.currentTime = (progress.value / 100) * audio.duration;
+            });
+
+            // ================= PLAYLIST =================
+            function renderPlaylist() {
+                const list = document.getElementById("playlistDropdown");
+                list.innerHTML = ""; // reset
+
+                songs.forEach((song, index) => {
+                    const li = document.createElement("li");
+                    li.innerText = song.title;
+
+                    if (index === songIndex) {
+                        li.style.background = "#1db954";
+                    }
+
+                    li.onclick = () => {
+                        songIndex = index;
+                        loadSong(songIndex);
+                        audio.play();
+                        playBtn.innerText = "⏸";
+                        renderPlaylist();
+                    };
+
+                    list.appendChild(li);
+                });
+            }
+
+            // ================= TOGGLE PLAYLIST =================
+            function togglePlaylist() {
+                const menu = document.getElementById("playlistDropdown");
+                menu.style.display = menu.style.display === "block" ? "none" : "block";
+            }
+
+            // ================= AUTO NEXT =================
+            audio.addEventListener("ended", nextSong);
+
+            // ================= INIT =================
+            loadSong(songIndex);
+            renderPlaylist();
+        </script>
+
+    </body>
+</html>

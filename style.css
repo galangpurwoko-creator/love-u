@@ -1,0 +1,735 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh; /* boleh lebih tinggi */
+    background: #dcdcdc;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+@import url('https://fonts.googleapis.com/css?family=Roboto:700');
+
+#container {
+  color: white;
+  text-transform: uppercase;
+  font-size:36px;
+  font-weight:bold;
+  align-items: center;  
+  justify-content: center;
+  gap: 15px;
+  position: relative;
+  display: flex;
+
+  opacity: 0;
+  transform: translateY(-60px);
+  animation: textIn 1s ease forwards;
+  animation-delay: 1.2s; /* muncul setelah gif */
+}
+
+#flip {
+  height:50px;
+  overflow:hidden;
+}
+
+#flip > div > div {
+  color:#fff;
+  padding:4px 12px;
+  height:45px;
+  margin-bottom:45px;
+  display:inline-block;
+}
+
+#flip div:first-child {
+  animation: show 5s linear infinite;
+}
+
+#flip div div {
+  background: rgb(71, 71, 150);
+}
+#flip div:first-child div {
+  background:#4ec7f3;
+}
+#flip div:last-child div {
+  background: pink;
+}
+
+@keyframes show {
+  0% {margin-top:-270px;}
+  5% {margin-top:-180px;}
+  33% {margin-top:-180px;}
+  38% {margin-top:-90px;}
+  66% {margin-top:-90px;}
+  71% {margin-top:0px;}
+  99.99% {margin-top:0px;}
+  100% {margin-top:-270px;}
+}
+
+p {
+  position:fixed;
+  width:100%;
+  bottom:30px;
+  font-size:12px;
+  color:#999;
+  margin-top:200px;
+}
+
+/* Background paling belakang */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* SECTION jadi layer depan & center */
+section {
+    color: white;
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* ini yang bikin center vertikal */
+
+    min-height: 100vh; /* penting! */
+    gap: 20px;
+    padding-bottom: 120px;
+}
+
+.section h1 {
+    color: white;
+    text-decoration: none;
+}
+
+@keyframes textIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GIF */
+.gif {
+    width: 200px;
+
+    opacity: 0;
+    filter: blur(15px);
+    animation: gifIn 1.2s ease forwards;
+}
+
+@keyframes gifIn {
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Love Shape */
+.love {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    transform: rotate(45deg);
+    filter: blur(6px);
+    opacity: 0.7;
+}
+
+/* Bentuk hati */
+.love::before,
+.love::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.love::before {
+    top: -17px;
+    left: 0;
+}
+
+.love::after {
+    left: -17px;
+    top: 0;
+}
+
+/* Warna */
+.pink,
+.pink::before,
+.pink::after {
+    background: #ff7ac8;
+}
+
+.blue,
+.blue::before,
+.blue::after {
+    background: #8ad8ff;
+}
+
+/* === RANDOM POSISI & ANIMASI BERBEDA === */
+
+.love:nth-child(odd) {
+    animation: move1 25s infinite linear alternate;
+}
+
+.love:nth-child(even) {
+    animation: move2 30s infinite linear alternate;
+}
+
+.love:nth-child(3n) {
+    animation: move3 35s infinite linear alternate;
+}
+
+.love:nth-child(4n) {
+    animation: move4 28s infinite linear alternate;
+}
+
+/* Posisi random */
+.love {
+    top: calc(100% * var(--i));
+    left: calc(100% * var(--j));
+}
+
+/* Kita override manual via nth-child */
+.love:nth-child(1) { top:10%; left:20%; }
+.love:nth-child(2) { top:70%; left:80%; }
+.love:nth-child(3) { top:30%; left:50%; }
+.love:nth-child(4) { top:80%; left:10%; }
+.love:nth-child(5) { top:15%; left:60%; }
+.love:nth-child(6) { top:40%; left:90%; }
+.love:nth-child(7) { top:65%; left:25%; }
+.love:nth-child(8) { top:50%; left:40%; }
+.love:nth-child(9) { top:75%; left:55%; }
+.love:nth-child(10){ top:20%; left:85%; }
+.love:nth-child(11){ top:35%; left:15%; }
+.love:nth-child(12){ top:60%; left:70%; }
+.love:nth-child(13){ top:85%; left:45%; }
+.love:nth-child(14){ top:25%; left:95%; }
+.love:nth-child(15){ top:55%; left:5%; }
+.love:nth-child(16){ top:10%; left:75%; }
+.love:nth-child(17){ top:45%; left:30%; }
+.love:nth-child(18){ top:90%; left:60%; }
+.love:nth-child(19){ top:70%; left:35%; }
+.love:nth-child(20){ top:30%; left:80%; }
+.love:nth-child(21){ top:50%; left:10%; }
+.love:nth-child(22){ top:15%; left:45%; }
+.love:nth-child(23){ top:80%; left:70%; }
+.love:nth-child(24){ top:40%; left:20%; }
+.love:nth-child(25){ top:65%; left:85%; }
+.love:nth-child(26){ top:25%; left:35%; }
+.love:nth-child(27){ top:90%; left:50%; }
+.love:nth-child(28){ top:55%; left:95%; }
+.love:nth-child(29){ top:35%; left:65%; }
+.love:nth-child(30){ top:75%; left:5%; }
+
+/* === Animasi berbeda arah === */
+
+@keyframes move1 {
+    0% { transform: translate(0,0) rotate(45deg); }
+    100% { transform: translate(200px, -150px) rotate(405deg); }
+}
+
+@keyframes move2 {
+    0% { transform: translate(0,0) rotate(45deg); }
+    100% { transform: translate(-180px, 200px) rotate(360deg); }
+}
+
+@keyframes move3 {
+    0% { transform: translate(0,0) rotate(45deg); }
+    100% { transform: translate(150px, 150px) rotate(500deg); }
+}
+
+@keyframes move4 {
+    0% { transform: translate(0,0) rotate(45deg); }
+    100% { transform: translate(-200px, -120px) rotate(450deg); }
+}
+
+.btn {
+  position: relative;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: #8ad8ff;
+  border: 2px solid #646cff;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  opacity: 0;
+  filter: blur(10px);
+  animation:
+    buttonIn 0.6s ease forwards 1.8s,
+    glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite 3.2s;
+}
+
+@keyframes buttonIn {
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Saat hover → berhenti */
+.glitch:hover {
+  animation-play-state: paused;
+}
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-4px, 4px);
+  }
+  40% {
+    transform: translate(-4px, -4px);
+  }
+  60% {
+    transform: translate(4px, 4px);
+  }
+  80% {
+    transform: translate(4px, -4px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+/* Pembungkus menu */
+.opsi {
+    position: fixed;      /* selalu tetap */
+    bottom: 20px;         /* jarak dari bawah layar */
+    left: 50%;
+    transform: translateX(-50%); /* supaya benar-benar center */
+
+    padding: 12px 25px;
+    border-radius: 20px;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+    z-index: 1000; /* supaya tidak ketimpa background */
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.cimolnav img{
+  width: 200px;
+  border-radius: 15px;
+}
+
+.cimolpantun img {
+  width: 300px;
+}
+
+.cimolpantunfinal img {
+  width: 250px;
+}
+
+.menu-text {
+    background: rgb(58, 58, 58);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Tombol */
+.btnopsi {
+    font-size: 28px;
+    padding: 10px 10px;
+    border-radius: 120px;
+    border: 1px solid #ccc; /* garis abu-abu */
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.btnopsi:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.cakep button{
+  margin-top: 50px;
+  padding: 10px 30px;
+  color: white;
+  background-color: rgb(109, 237, 237);
+  border-radius: 15px;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+/* Container hati */
+.heart-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+/* Bentuk hati */
+.explode-heart {
+    position: absolute;
+    font-size: 70px;
+    color: #ff69b4; /* pink */
+    text-shadow: 0 0 10px rgba(255,105,180,0.6); /* glow lembut */
+    animation: explode 2s ease-out forwards;
+}
+
+/* Animasi muncrat */
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y))
+                   scale(1.2)
+                   rotate(var(--rotate));
+        opacity: 0;
+    }
+}
+
+/* MUSIC PLAYER */
+.music-player {
+    background: rgb(80, 29, 182);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 280px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.album-cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.album-cover img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+
+    transition: transform 0.3s ease;
+}
+
+/* efek hover biar hidup */
+.album-cover img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.music-player h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.music-player {
+    width: 260px; /* sedikit lebih kecil */
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px; /* sebelumnya 20px */
+    margin-top: 10px;
+}
+
+.controls button {
+    background: white;
+    border: none;
+
+    padding: 8px 10px; /* diperkecil */
+    border-radius: 50%;
+
+    font-size: 14px; /* dari 18px → lebih kecil */
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.controls button:hover {
+    transform: scale(1.15);
+    background: pink;
+}
+
+/* Container playlist */
+.playlist {
+    margin-top: 20px;
+    width: 100%;
+    max-height: 160px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+/* Item lagu */
+.playlist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.playlist li:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* Lagu aktif */
+.playlist li.active {
+    background: #1db954; /* hijau spotify */
+    color: black;
+    font-weight: bold;
+}
+
+/* Nomor lagu */
+.playlist li span {
+    opacity: 0.6;
+    font-size: 12px;
+}
+
+/* Scrollbar biar clean */
+.playlist::-webkit-scrollbar {
+    width: 5px;
+}
+
+.playlist::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+
+.playlist-menu {
+    position: relative;
+    margin-left: 7px; /* kasih jarak dari tombol skip */
+}
+
+#playlistDropdown {
+    position: absolute;
+    bottom: 50px;
+    right: 0;
+
+    width: 180px;
+    max-height: 150px;
+    overflow-y: auto;
+
+    background: rgba(0,0,0,0.8);
+    border-radius: 10px;
+    padding: 5px;
+
+    display: none;
+}
+
+#playlistDropdown li {
+    list-style: none;
+    padding: 8px;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+#playlistDropdown li:hover {
+    background: #1db954;
+}
+
+/* ZOOM OUT saat load */
+.zoom-wrapper {
+    animation: zoomOut 1s ease forwards;
+}
+
+@keyframes zoomOut {
+    0% {
+        transform: scale(1.6);
+        opacity: 0;
+        filter: blur(8px);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* BLUR IN saat pertama load */
+.blur-wrapper {
+    animation: blurIn 1.2s ease forwards;
+}
+
+.intro-anim {
+    animation: blurIn 1.2s ease forwards;
+}
+
+@keyframes blurIn {
+    0% {
+        filter: blur(15px);
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    100% {
+        filter: blur(0);
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    margin-top: 50px;
+    margin-bottom: 120px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+
+    /* kondisi awal (blur & turun) */
+    opacity: 0;
+    transform: translateY(50px);
+    filter: blur(10px);
+
+    transition: all 0.8s ease;
+}
+
+/* saat muncul */
+.gallery img.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.gallery img {
+    transition: all 0.8s ease;
+}
+
+.gallery img:nth-child(odd) {
+    transition-delay: 0.2s;
+}
+
+.gallery img:nth-child(even) {
+    transition-delay: 0.4s;
+}
+
+.gallery img:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    filter: blur(0);
+    z-index: 2;
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+
+    z-index: 9999;    
+}
+
+.popup img {
+    max-width: 60%;
+    max-height: 60%;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* saat aktif */
+.popup.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* ⬅️ ini kunci center horizontal */
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+#popupText {
+    margin-top: 15px;
+    font-size: 16px;
+
+    background: rgba(0,0,0,0.5);
+    padding: 8px 15px;
+    border-radius: 10px;
+
+    text-align: center;
+    max-width: 80%;
+
+    opacity: 0;
+    transform: translateY(10px);
+    animation: textFade 0.5s ease forwards;
+}
+
+@keyframes textFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-text {
+    max-width: 400px; /* bisa kamu atur: 300px - 600px */
+    margin: 0 auto;   /* biar ke tengah */
+    text-align: center;
+    line-height: 1.5;
+    padding: 0 20px;
+}
+
+.cimolpantun {
+    text-align: center;
+}
+
+.cimolpantun img {
+    max-width: 150px;
+    height: auto;
+}
